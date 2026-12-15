@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """The Product Photo Prompt Formula.
 
-Writes one fill-in prompt template plus one filled example,
-under 120 words, to <MAKEFUN_OUTPUT_DIR>/entry.txt (default
-/output).
+One fill-in prompt template plus one filled example, under
+120 words. Written to <MAKEFUN_OUTPUT_DIR>/entry.txt
+(default /output) as UTF-8 text of 1 to 780 characters.
 """
 
 import os
@@ -25,8 +25,6 @@ TEXT = (
     "bit matters, mine kept growing a thumb."
 )
 
-# Gate: /output/entry.txt must be UTF-8 text of 1 to 780 characters.
-# Brief: template plus filled example, under 120 words in all.
 MIN_TEXT_LENGTH = 1
 MAX_TEXT_LENGTH = 780
 MAX_WORDS = 119
@@ -42,7 +40,7 @@ def validate_text(text: str) -> str:
     if not text.strip():
         raise ValueError("entry must not be only white space")
     if len(text.split()) > MAX_WORDS:
-        raise ValueError(f"entry must be under 120 words")
+        raise ValueError("entry must be under 120 words")
     for slot in ("[product]", "[background]", "[lighting]",
                  "[angle]", "[lens]", "[style]"):
         if slot not in text:
@@ -53,6 +51,7 @@ def validate_text(text: str) -> str:
 
 
 def main() -> None:
+    # Validate before writing so a bad edit never reaches /output.
     validate_text(TEXT)
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
