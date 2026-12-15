@@ -51,7 +51,7 @@ def validate_text(text: str) -> str:
 
 
 def main() -> None:
-    # Validate before writing so a bad edit never reaches /output.
+    # Validate first so a bad edit never lands in the output dir.
     validate_text(TEXT)
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
